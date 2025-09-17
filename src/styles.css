@@ -1,0 +1,663 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html, #root {
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Main layout - Two panel design */
+.app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Sidebar styles - Fixed width left panel */
+.sidebar {
+  background-color: #ffffff;
+  width: 280px;
+  border-right: 1px solid #dddddd;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+/* Sidebar header */
+.sidebar-header {
+  padding: 40px 20px 30px 20px;
+  font-weight: 700;
+  font-size: 24px;
+  color: #000000;
+}
+
+.sidebar-header h1 {
+  font-size: 30px;
+  font-weight: 600;
+  color: #000;
+}
+
+/* Floating add button */
+.floating-add-btn {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  background-color: #16008b;
+  color: #ffffff;
+  font-size: 32px;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 6px 16px rgba(22, 0, 139, 0.3);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.floating-add-btn:hover {
+  background-color: #1400a0;
+}
+
+.groups-container {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 90px;
+}
+
+.no-groups-message {
+  padding: 20px;
+  text-align: center;
+  color: #666;
+  font-style: italic;
+}
+
+.group-item {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-radius: 8px;
+  margin: 4px 8px;
+}
+
+.group-item:hover,
+.group-item.selected {
+  background-color: #2F2F2F2B;
+}
+
+.group-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.group-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: #000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Main panel styles - Right side panel */
+.main-panel {
+  flex: 1;
+  background: #DAE5F5;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Welcome section - Tighter spacing */
+.welcome-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  padding: 80px 40px;
+  position: relative;
+}
+
+.welcome-image {
+  width: 320px;
+  height: 210px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcome-section h1 {
+  font-size: 35px;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 5px;
+  margin-top: 15px;
+}
+
+/* MOBILE SLIGHT SHIFT for "Pocket Notes" title */
+@media (max-width: 768px) {
+  .sidebar-header {
+    padding: 20px;
+    font-size: 20px;
+  }
+  .sidebar-header h1 {
+    font-size: 26px;
+    margin-left: 15vw; /* Shift slightly to the right */
+    text-align: left !important;
+  }
+}
+@media (max-width: 480px) {
+  .sidebar-header h1 {
+    font-size: 20px;
+    margin-left: 11vw; /* Slight right shift on smallest screens */
+    text-align: left !important;
+  }
+}
+
+.welcome-illustration {
+  max-width: fit-content;
+  object-fit: contain;
+}
+.notes-subtitle {
+  font-size: 18px;
+  color: #292929;
+  line-height: 1.6;
+  margin-bottom: 0;
+  max-width: 640px;
+}
+
+.encryption-badge {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+}
+
+/* Notes header */
+.notes-header {
+  background: #001F8B;
+  color: white;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px 8px;
+  margin-right: 8px;
+}
+
+.notes-header .group-avatar {
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.notes-header h2 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* Notes content */
+.notes-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  background: #DAE5F5;
+  max-height: calc(100vh - 240px);
+}
+
+.no-notes-message {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  margin-top: 50px;
+}
+
+.note-item {
+  background: #FFFFFF;
+  padding: 16px 20px 32px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  position: relative;
+  word-wrap: break-word;
+}
+
+.note-text {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #000;
+  margin-bottom: 12px;
+  padding-right: 0;
+  word-wrap: break-word;
+}
+
+.note-timestamp {
+  position: absolute;
+  bottom: 8px;
+  right: 16px;
+  font-size: 12px;
+  color: #353535;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Note input form */
+.note-input-form {
+  background: #001F8B;
+  padding: 20px 24px;
+  flex-shrink: 0;
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.input-container {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  background: #FFFFFF;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.note-input {
+  flex: 1;
+  border: none;
+  border-radius: 8px;
+  padding: 16px;
+  padding-right: 70px;
+  font-size: 16px;
+  font-family: inherit;
+  resize: none;
+  min-height: 100px;
+  max-height: 200px;
+  background: #FFFFFF;
+  color: #000;
+  outline: none;
+}
+
+.note-input::placeholder {
+  color: #9A9A9A;
+  font-size: 16px;
+}
+
+.send-button {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: transparent;
+  color: #001F8B;
+  border: none;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 4px;
+}
+
+.send-button:hover:not(:disabled) {
+  background-color: rgba(0, 31, 139, 0.1);
+  transform: scale(1.1);
+}
+
+.send-button:disabled {
+  color: #ccc;
+  cursor: not-allowed;
+}
+
+.send-button svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* CreateGroupModal - Responsive Design */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 8px;
+  padding: 20px 24px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  margin: auto;
+}
+
+.modal-content h2 {
+  margin-bottom: 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #000;
+  white-space: nowrap;
+}
+
+/* Desktop - Horizontal form rows */
+.form-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 16px;
+}
+
+.form-row label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  min-width: 100px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.form-row input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  font-size: 14px;
+  outline: none;
+  min-width: 0;
+}
+
+.form-row input:focus {
+  border-color: #0047FF;
+}
+
+.form-row .color-options {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.form-row .color-option {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.form-row .color-option:hover {
+  transform: scale(1.05);
+}
+
+.form-row .color-option.selected {
+  border-color: #333;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.create-button {
+  padding: 8px 16px;
+  background: #0047FF;
+  color: white;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.create-button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.create-button:not(:disabled):hover {
+  background: #0031bb;
+}
+
+/* Mobile responsive styles for modal */
+@media (max-width: 480px) {
+  .modal-overlay {
+    padding: 10px;
+  }
+  .modal-content {
+    max-width: 100%;
+    padding: 16px 20px;
+  }
+  .modal-content h2 {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .form-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .form-row label {
+    min-width: auto;
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  .form-row input {
+    width: 100%;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .form-row .color-options {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .form-row .color-option {
+    width: 24px;
+    height: 24px;
+  }
+  .create-button {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}
+
+/* Mobile responsive styles for main app */
+@media (max-width: 768px) {
+  .app {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    height: 100vh;
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+  }
+  .main-panel {
+    width: 100%;
+    height: 100vh;
+  }
+  .floating-add-btn {
+    bottom: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    font-size: 28px;
+  }
+  .group-item {
+    padding: 16px 20px;
+    margin: 4px 16px;
+  }
+  .notes-header {
+    padding: 12px 16px;
+  }
+  .notes-content {
+    padding: 16px;
+    max-height: calc(100vh - 220px);
+  }
+  .note-input-form {
+    padding: 16px;
+  }
+  .input-wrapper {
+    border-radius: 6px;
+  }
+  .note-input {
+    padding-right: 60px;
+    min-height: 80px;
+    font-size: 14px;
+  }
+  .send-button {
+    width: 35px;
+    height: 35px;
+    right: 10px;
+    bottom: 10px;
+  }
+  .send-button svg {
+    width: 20px;
+    height: 20px;
+  }
+  /* Welcome section mobile adjustments */
+  .welcome-section {
+    padding: 60px 24px;
+  }
+  .welcome-image {
+    width: 260px;
+    height: 172px;
+    margin-bottom: 12px;
+  }
+  .welcome-section h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+    margin-left: 7vw; /* Shift right on mobile welcome */
+    text-align: left !important;
+  }
+  .notes-subtitle {
+    font-size: 16px;
+    max-width: 90%;
+  }
+  .encryption-badge {
+    bottom: 36px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar-header h1 {
+    font-size: 18px;
+  }
+  .sidebar-header h1 {
+    font-size: 18px;
+    margin-left: 9vw; /* extra slight right shift on small phone */
+    text-align: left !important;
+  }
+
+  .group-avatar {
+    width: 45px;
+    height: 45px;
+    font-size: 16px;
+  }
+
+  .notes-header .group-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+  .notes-header h2 {
+    font-size: 20px;
+  }
+  .notes-content {
+    padding: 12px;
+    max-height: calc(100vh - 200px);
+  }
+  .note-input {
+    font-size: 14px;
+    padding-right: 50px;
+  }
+  .send-button {
+    width: 30px;
+    height: 30px;
+    right: 8px;
+    bottom: 8px;
+  }
+  .send-button svg {
+    width: 18px;
+    height: 18px;
+  }
+  /* Welcome section extra small adjustments */
+  .welcome-image {
+    width: 200px;
+    height: 132px;
+    margin-bottom: 10px;
+  }
+  .welcome-section h1 {
+    font-size: 26px;
+    margin-bottom: 10px;
+    margin-left: 6vw;
+    text-align: left !important;
+  }
+  .notes-subtitle {
+    font-size: 14px;
+  }
+  .encryption-badge {
+    bottom: 28px;
+  }
+}
